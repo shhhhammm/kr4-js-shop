@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Заявка — ShopProject</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <script src="js/main.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Перейти к содержимому</a>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="site-header__logo" href="index.html">ShopProject</a>
+
+        <nav class="site-nav" aria-label="Основная навигация">
+          <ul class="site-nav__list">
+            <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
+            <li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
+            <li class="site-nav__item"><a class="site-nav__link" href="category.html">Периферия</a></li>
+            <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+            <li class="site-nav__item"><a class="site-nav__link" href="index.html#advantages">Преимущества</a></li>
+            <li class="site-nav__item"><a class="site-nav__link" href="index.html#popular">Популярные товары</a></li>
+            <li class="site-nav__item"><a class="site-nav__link" href="contacts.html#feedback">Обратная связь</a></li>
+            <li class="site-nav__item"><a class="site-nav__link" href="catalog.html#faq">Вопросы и ответы</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+      <section class="section">
+        <h1>Оформить заявку</h1>
+        <p>Заполните форму, чтобы оставить учебную заявку на беспроводную мышь. Имя, e-mail и согласие обязательны.</p>
+        <form class="order-form order-page-form" id="standalone-order">
+          <div class="order-form__field"><label class="order-form__label" for="customer-name">Имя</label><input class="order-form__input" id="customer-name" name="name" required autocomplete="name"></div>
+          <div class="order-form__field"><label class="order-form__label" for="customer-email">E-mail</label><input class="order-form__input" id="customer-email" name="email" type="email" required autocomplete="email"></div>
+          <div class="order-form__field order-form__field--wide"><label class="order-form__label" for="customer-comment">Комментарий</label><textarea class="order-form__textarea" id="customer-comment" name="comment" rows="5"></textarea></div>
+          <div class="order-form__field order-form__field--wide"><label class="order-form__checkbox-label"><input class="order-form__checkbox" type="checkbox" required> Согласен на обработку данных</label></div>
+          <div class="order-form__actions order-form__field--wide"><button class="button button--primary" type="submit">Отправить заявку</button></div>
+        </form>
+        <p id="standalone-success" role="status" hidden>Заявка оформлена в учебном режиме. Данные никуда не отправляются.</p>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <p class="site-footer__text">&copy; 2026 Учебный проект. Все права защищены.</p>
+      <p class="site-footer__text">Дисциплина: Фронтенд и бэкенд разработка</p>
+    </footer>
+  </body>
+</html>
