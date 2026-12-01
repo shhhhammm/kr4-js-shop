@@ -832,3 +832,14 @@ a.button--primary:hover {
   outline-offset: 3px;
   scroll-margin-block: calc(var(--site-header-height, 0px) + var(--space-md)) 72px;
 }
+
+/* Учебный результат работы JavaScript. */
+.product-output {
+  padding: 16px;
+  overflow-x: auto;
+  color: #f9fafb;
+  background-color: #111827;
+  border-radius: 8px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

@@ -1,3 +1,48 @@
+console.log('Файл main.js подключён');
+console.log(product);
+console.table(product);
+
+function formatPrice(price) {
+  return `${price} руб.`;
+}
+
+function calculateDiscount(price, discountPercent) {
+  return price * discountPercent / 100;
+}
+
+function calculateFinalPrice(price, discountPercent) {
+  const discountValue = calculateDiscount(price, discountPercent);
+  return price - discountValue;
+}
+
+function getProductStatus(product) {
+  if (product.isAvailable) return 'В наличии';
+  return 'Нет в наличии';
+}
+
+function createProductSummary(product) {
+  const finalPrice = calculateFinalPrice(product.price, product.discountPercent);
+  const status = getProductStatus(product);
+  return `${product.title}: ${formatPrice(finalPrice)} Статус: ${status}.`;
+}
+
+const discountValue = calculateDiscount(product.price, product.discountPercent);
+const finalPrice = calculateFinalPrice(product.price, product.discountPercent);
+const productSummary = createProductSummary(product);
+const canBuy = product.price > 0 && product.isAvailable;
+console.log('Цена:', formatPrice(product.price));
+console.log('Скидка:', discountValue);
+console.log('Итоговая цена:', finalPrice);
+console.log('Статус:', getProductStatus(product));
+console.log('Можно купить:', canBuy);
+console.log('Скидка есть:', product.discountPercent !== 0);
+console.log(productSummary);
+
+const messageElement = document.querySelector('.js-message');
+const productOutputElement = document.querySelector('.product-output');
+if (messageElement) messageElement.textContent = 'JavaScript подключён корректно.';
+if (productOutputElement) productOutputElement.textContent = productSummary;
+
 // Учитываем переносы меню при изменении ширины окна и масштаба.
 const siteHeader = document.querySelector('.site-header');
 
