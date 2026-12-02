@@ -1,94 +1,94 @@
-const filtersForm = document.getElementById("catalog-filters");
-const catalogGrid = document.getElementById("catalog-grid");
-const productCards = Array.from(catalogGrid.querySelectorAll(".product-card"));
-const productSort = document.getElementById("product-sort");
-const productsCount = document.getElementById("products-count");
-const emptyCatalog = document.getElementById("catalog-empty");
-const priceFrom = filtersForm.elements.namedItem("price-from");
-const priceTo = filtersForm.elements.namedItem("price-to");
+const filtersForm = document.getElementById('catalog-filters');
+const catalogGrid = document.getElementById('catalog-grid');
+const catalogProducts = getGridProducts(catalogGrid);
+const productSort = document.getElementById('product-sort');
+const productsCount = document.getElementById('products-count');
+const emptyCatalog = document.getElementById('catalog-empty');
+const searchInput = filtersForm.elements.namedItem('search');
+const priceFrom = filtersForm.elements.namedItem('price-from');
+const priceTo = filtersForm.elements.namedItem('price-to');
+let filteredProducts = [...catalogProducts];
 
 function normalizeSearch(value) {
-  return value.trim().toLocaleLowerCase("ru").replaceAll("ё", "е");
+  return value.trim().toLocaleLowerCase('ru').replaceAll('ё', 'е');
 }
 
 function sortProducts() {
-  // Копия исходного массива позволяет восстановить первоначальный порядок.
-  const sortedCards = [...productCards];
-
-  if (productSort.value === "price-asc") {
-    sortedCards.sort((a, b) => Number(a.dataset.price) - Number(b.dataset.price));
-  } else if (productSort.value === "price-desc") {
-    sortedCards.sort((a, b) => Number(b.dataset.price) - Number(a.dataset.price));
-  } else if (productSort.value === "name") {
-    sortedCards.sort((a, b) =>
-      a.querySelector(".product-card__title").textContent.localeCompare(
-        b.querySelector(".product-card__title").textContent,
-        "ru",
-      ),
-    );
+  // Сортируем копию: исходный порядок массива нужен для сброса.
+  const sortedProducts = [...filteredProducts];
+  if (productSort.value === 'price-asc') {
+    sortedProducts.sort((a, b) => a.price - b.price);
+  } else if (productSort.value === 'price-desc') {
+    sortedProducts.sort((a, b) => b.price - a.price);
+  } else if (productSort.value === 'name') {
+    sortedProducts.sort((a, b) => a.title.localeCompare(b.title, 'ru'));
   }
-
-  catalogGrid.append(...sortedCards);
+  renderProducts(catalogGrid, sortedProducts);
 }
 
-function applyFilters() {
-  priceTo.setCustomValidity("");
+function setPriceError(field, message) {
+  document.getElementById(`${field.id}-error`).textContent = message;
+  if (message) field.setAttribute('aria-invalid', 'true');
+  else field.removeAttribute('aria-invalid');
+}
 
-  if (
-    priceFrom.value !== "" &&
-    priceTo.value !== "" &&
-    Number(priceFrom.value) > Number(priceTo.value)
-  ) {
-    priceTo.setCustomValidity("Цена «До» должна быть не меньше цены «От».");
-  }
-
-  if (!filtersForm.reportValidity()) return;
-
-  const formData = new FormData(filtersForm);
-  const query = normalizeSearch(formData.get("search"));
-  const categories = formData.getAll("category");
-  const minPrice = priceFrom.value === "" ? 0 : Number(priceFrom.value);
-  const maxPrice = priceTo.value === "" ? Infinity : Number(priceTo.value);
-  let visibleCount = 0;
-
-  productCards.forEach((card) => {
-    const title = card.querySelector(".product-card__title").textContent;
-    const description = card.querySelector(".product-card__description").textContent;
-    const price = Number(card.dataset.price);
-    const matches =
-      normalizeSearch(`${title} ${description}`).includes(query) &&
-      (categories.length === 0 || categories.includes(card.dataset.category)) &&
-      price >= minPrice &&
-      price <= maxPrice;
-
-    card.hidden = !matches;
-    if (matches) visibleCount += 1;
+function validatePrices() {
+  let firstInvalid = null;
+  [priceFrom, priceTo].forEach((field) => {
+    const invalid = !field.validity.valid ||
+      (field.value !== '' && (!Number.isFinite(Number(field.value)) || Number(field.value) < 0));
+    setPriceError(field, invalid ? 'Введите целую неотрицательную цену.' : '');
+    if (invalid && !firstInvalid) firstInvalid = field;
   });
+  if (!firstInvalid && priceFrom.value !== '' && priceTo.value !== '' &&
+      Number(priceFrom.value) > Number(priceTo.value)) {
+    setPriceError(priceTo, 'Цена «До» должна быть не меньше цены «От».');
+    firstInvalid = priceTo;
+  }
+  return firstInvalid;
+}
 
-  productsCount.textContent = `Показано: ${visibleCount} из ${productCards.length}`;
-  emptyCatalog.hidden = visibleCount !== 0;
+function applyFilters(focusError = false) {
+  const invalidField = validatePrices();
+  if (invalidField) {
+    if (focusError) invalidField.focus();
+    return;
+  }
+  const formData = new FormData(filtersForm);
+  const query = normalizeSearch(searchInput.value);
+  const categories = formData.getAll('category');
+  const minPrice = priceFrom.value === '' ? 0 : Number(priceFrom.value);
+  const maxPrice = priceTo.value === '' ? Infinity : Number(priceTo.value);
+
+  filteredProducts = catalogProducts.filter((item) =>
+    normalizeSearch(item.title).includes(query) &&
+    (categories.length === 0 || categories.includes(item.category)) &&
+    item.price >= minPrice && item.price <= maxPrice,
+  );
+  productsCount.textContent = `Показано: ${filteredProducts.length} из ${catalogProducts.length}`;
+  emptyCatalog.hidden = filteredProducts.length !== 0;
   sortProducts();
 }
 
-filtersForm.addEventListener("submit", (event) => {
+filtersForm.addEventListener('submit', (event) => {
   event.preventDefault();
-  applyFilters();
+  applyFilters(true);
 });
 
-[priceFrom, priceTo].forEach((input) => {
-  input.addEventListener("input", () => priceTo.setCustomValidity(""));
-});
+// Поиск и фильтры обновляют выдачу сразу при изменении значений.
+filtersForm.addEventListener('input', () => applyFilters());
+filtersForm.addEventListener('change', () => applyFilters());
 
-filtersForm.addEventListener("reset", (event) => {
+filtersForm.addEventListener('reset', (event) => {
   const resetFromEmptyState = emptyCatalog.contains(document.activeElement);
-  // Поля возвращаются к исходным значениям после события reset.
+  // Браузер восстанавливает значения полей после события reset.
   setTimeout(() => {
     if (event.defaultPrevented) return;
-    productSort.value = "default";
+    productSort.value = 'default';
     applyFilters();
-    if (resetFromEmptyState) filtersForm.elements.namedItem("search").focus();
+    if (resetFromEmptyState) searchInput.focus();
   }, 0);
 });
 
-productSort.addEventListener("change", sortProducts);
+productSort.addEventListener('change', sortProducts);
 applyFilters();

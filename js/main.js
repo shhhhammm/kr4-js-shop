@@ -54,16 +54,6 @@ if (siteHeader) {
   new ResizeObserver(updateHeaderHeight).observe(siteHeader);
 }
 
-// Локальные фотографии не меняют размеры карточки даже при ошибке загрузки.
-document.querySelectorAll('.product-card__img').forEach((image) => {
-  function showImageFallback() {
-    image.hidden = true;
-    image.nextElementSibling.hidden = false;
-  }
-  image.addEventListener('error', showImageFallback);
-  if (image.complete && image.naturalWidth === 0) showImageFallback();
-});
-
 const orderDialog = document.getElementById('order-dialog');
 
 if (orderDialog) {
@@ -122,24 +112,25 @@ if (orderDialog) {
     errorSummary.textContent = count ? `Проверьте отмеченные поля: ${count}. Подсказки находятся под каждым полем.` : '';
   }
 
-  document.querySelectorAll('.product-card__button[data-product]').forEach((button) => {
-    button.addEventListener('click', () => {
-      openingButton = button;
-      orderForm.reset();
-      clearErrors();
-      orderForm.hidden = false;
-      successPanel.hidden = true;
-      document.getElementById('selected-product').value = button.dataset.product;
-      document.getElementById('order-product-name').textContent = button.dataset.product;
-      document.getElementById('order-product-price').textContent = button.closest('.product-card').querySelector('.product-card__price').textContent;
-      const today = new Date();
-      document.getElementById('order-date').min = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
-      document.body.classList.add('dialog-open');
-      // showModal делает фон недоступным для фокуса и поддерживает Escape.
-      orderDialog.showModal();
-      orderDialog.scrollTop = 0;
-      document.getElementById('order-dialog-title').focus({ preventScroll: true });
-    });
+  // Делегирование сохраняет заказ после поиска и перерисовки карточек.
+  document.addEventListener('click', (event) => {
+    const button = event.target.closest('.product-card__button[data-product]');
+    if (!button) return;
+    openingButton = button;
+    orderForm.reset();
+    clearErrors();
+    orderForm.hidden = false;
+    successPanel.hidden = true;
+    document.getElementById('selected-product').value = button.dataset.product;
+    document.getElementById('order-product-name').textContent = button.dataset.product;
+    document.getElementById('order-product-price').textContent = button.closest('.product-card').querySelector('.product-card__price').textContent;
+    const today = new Date();
+    document.getElementById('order-date').min = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+    document.body.classList.add('dialog-open');
+    // showModal делает фон недоступным для фокуса и поддерживает Escape.
+    orderDialog.showModal();
+    orderDialog.scrollTop = 0;
+    document.getElementById('order-dialog-title').focus({ preventScroll: true });
   });
 
   orderDialog.querySelectorAll('[data-close-dialog]').forEach((button) => {
