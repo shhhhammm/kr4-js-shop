@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/responsive.css" />
     <script src="js/data.js" defer></script>
+    <script src="js/products.js" defer></script>
     <script src="js/main.js" defer></script>
   </head>
 
@@ -85,47 +86,8 @@
       <section class="section" id="popular">
         <h2 class="section__title">Популярные товары</h2>
 
-        <div class="products-grid">
-            <article class="product-card product-card--featured" id="product-1">
-              <span class="product-card__badge">Хит</span>
-              <div class="product-card__media">
-                <img class="product-card__img" src="images/mouse.webp" srcset="images/mouse-400.webp 400w, images/mouse.webp 800w" sizes="(min-width: 1200px) 350px, (min-width: 768px) 45vw, 90vw" width="800" height="600" alt="Чёрная беспроводная компьютерная мышь" loading="lazy" decoding="async" />
-                <span class="product-card__fallback" hidden>Фотография временно недоступна</span>
-              </div>
-              <p class="product-card__category"><a href="category.html">Периферия</a></p>
-              <h3 class="product-card__title"><a href="product.html">Беспроводная мышь</a></h3>
-              <p class="product-card__description">Тихие кнопки, три режима чувствительности и USB-приёмник для ноутбука.</p>
-              <p class="product-card__price">1 000 руб.</p>
-              <button class="button button--primary product-card__button" type="button" data-product="Беспроводная мышь" aria-haspopup="dialog" aria-controls="order-dialog" aria-label="Заказать: Беспроводная мышь">Заказать</button>
-            </article>
-
-            <article class="product-card product-card--new" id="product-2">
-              <span class="product-card__badge">Новинка</span>
-              <div class="product-card__media">
-                <img class="product-card__img" src="images/keyboard.webp" width="800" height="450" alt="Компактная чёрная клавиатура" loading="lazy" decoding="async" />
-                <span class="product-card__fallback" hidden>Фотография временно недоступна</span>
-              </div>
-              <p class="product-card__category"><a href="category.html">Периферия</a></p>
-              <h3 class="product-card__title">Компактная клавиатура</h3>
-              <p class="product-card__description">Проводная клавиатура с русской раскладкой и компактным корпусом.</p>
-              <p class="product-card__price">1 500 руб.</p>
-              <button class="button button--primary product-card__button" type="button" data-product="Компактная клавиатура" aria-haspopup="dialog" aria-controls="order-dialog" aria-label="Заказать: Компактная клавиатура">Заказать</button>
-            </article>
-
-            <article class="product-card product-card--discount" id="product-3">
-              <span class="product-card__badge">−20%</span>
-              <div class="product-card__media">
-                <img class="product-card__img" src="images/headphones.webp" width="800" height="450" alt="Полноразмерные наушники с микрофоном" loading="lazy" decoding="async" />
-                <span class="product-card__fallback" hidden>Фотография временно недоступна</span>
-              </div>
-              <p class="product-card__category">Аудио</p>
-              <h3 class="product-card__title">Наушники с микрофоном</h3>
-              <p class="product-card__description">Полноразмерная гарнитура для занятий, звонков и любимой музыки.</p>
-              <p class="product-card__old-price">Раньше: <del>2 500 руб.</del></p>
-              <p class="product-card__price">2 000 руб.</p>
-              <button class="button button--primary product-card__button" type="button" data-product="Наушники с микрофоном" aria-haspopup="dialog" aria-controls="order-dialog" aria-label="Заказать: Наушники с микрофоном">Заказать</button>
-            </article>
-        </div>
+        <div class="products-grid" data-products="popular"></div>
+        <noscript><p>Для просмотра товаров включите JavaScript.</p></noscript>
       </section>
 
       <aside class="aside-info">
