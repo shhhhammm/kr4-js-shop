@@ -3,11 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Беспроводная мышь — ShopProject</title>
+    <title>Товар — ShopProject</title>
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/responsive.css" />
     <script src="js/data.js" defer></script>
+    <script src="js/products.js" defer></script>
     <script src="js/main.js" defer></script>
+    <script src="js/shop.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Перейти к содержимому</a>
@@ -25,21 +27,17 @@
             <li class="site-nav__item"><a class="site-nav__link" href="index.html#popular">Популярные товары</a></li>
             <li class="site-nav__item"><a class="site-nav__link" href="contacts.html#feedback">Обратная связь</a></li>
             <li class="site-nav__item"><a class="site-nav__link" href="catalog.html#faq">Вопросы и ответы</a></li>
+            <li class="site-nav__item"><a class="site-nav__link" href="cart.html">Корзина (<span data-cart-count>0</span>)</a></li>
+            <li class="site-nav__item"><a class="site-nav__link" href="account.html">Личный кабинет</a></li>
           </ul>
         </nav>
       </div>
     </header>
 
+    <noscript><p class="section">Для корзины, страницы товара и личного кабинета включите JavaScript.</p></noscript>
     <main id="main-content" tabindex="-1">
-      <section class="section">
-        <nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="index.html">Главная</a> / <a href="catalog.html">Каталог</a> / Беспроводная мышь</nav>
-        <h1>Беспроводная мышь</h1>
-        <div class="product-detail">
-          <picture><source type="image/webp" srcset="images/mouse-400.webp 400w, images/mouse.webp 800w" sizes="(min-width: 768px) 45vw, 90vw"><img src="images/mouse.webp" width="800" height="600" alt="Чёрная беспроводная компьютерная мышь"></picture>
-          <div><p>Тихие кнопки, три режима чувствительности и USB-приёмник для ноутбука.</p><p class="product-card__price">1 000 руб.</p><p><a class="button button--primary" href="order.html">Оформить заявку</a></p></div>
-        </div>
-        <h2>Характеристики</h2>
-        <div class="table-wrapper" tabindex="0" role="region" aria-label="Характеристики товара"><table class="product-table"><caption>Характеристики беспроводной мыши</caption><thead><tr><th scope="col">Параметр</th><th scope="col">Значение</th></tr></thead><tbody><tr><th scope="row">Категория</th><td>Периферия</td></tr><tr><th scope="row">Подключение</th><td>Беспроводное, USB-приёмник</td></tr><tr><th scope="row">Цена</th><td>1 000 руб.</td></tr><tr><th scope="row">Наличие</th><td>В наличии</td></tr></tbody></table></div>
+      <section class="section" id="product-detail-page">
+        <p>Загрузка товара…</p>
       </section>
     </main>
     <footer class="site-footer">
