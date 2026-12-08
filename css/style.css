@@ -843,3 +843,57 @@ a.button--primary:hover {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+
+/* Товар, корзина и демонстрационный кабинет. */
+.product-actions, .shop-toolbar, .quantity-control {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.product-actions { margin-top: auto; }
+.shop-toolbar { justify-content: space-between; }
+.shop-panel, .cart-item {
+  padding: 20px;
+  margin-bottom: 24px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+.shop-panel h2:first-child { margin-top: 0; }
+.demo-note { padding: 16px; background: var(--color-surface-accent); border-radius: var(--radius-sm); }
+.stock-status { color: var(--color-success); font-weight: bold; }
+.detail-price { margin-block: 16px; font-size: 1.5rem; font-weight: bold; }
+.product-detail__image { max-height: 420px; object-fit: contain; }
+.cart-item { display: grid; gap: 16px; align-items: center; }
+.cart-item__title { font-size: 1.125rem; margin: 0; }
+.cart-item__image { width: 120px; height: 100px; object-fit: contain; background: white; border-radius: var(--radius-sm); }
+.quantity-control { flex-wrap: nowrap; }
+.quantity-control .button { min-width: 44px; }
+.order-history { padding-block: 16px; border-top: 1px solid var(--color-border); }
+.shop-notice:not(:empty) {
+  position: fixed;
+  z-index: 50;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 32px);
+  margin: 0;
+  padding: 16px 24px;
+  border-radius: var(--radius-md);
+  color: white;
+  background: var(--color-primary-dark);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 20%);
+  pointer-events: none;
+}
+@media (min-width: 768px) {
+  .cart-item { grid-template-columns: 100px minmax(0, 1fr) auto; }
+  .cart-item__image { width: 100px; }
+}
+.site-header__logo { flex-shrink: 0; white-space: nowrap; }
+.order-page-form > .button { justify-self: start; }
+.cart-item > .button { justify-self: start; }
+@media (min-width: 1024px) {
+  .cart-item { grid-template-columns: 100px minmax(0, 1fr) auto auto auto; }
+}

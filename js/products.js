@@ -14,7 +14,9 @@ function createProductCard(item) {
   if (item.modifier) card.classList.add(item.modifier);
   if (item.badge) card.append(createProductElement('span', 'product-card__badge', item.badge));
 
-  const media = createProductElement('div', 'product-card__media');
+  const media = createProductElement('a', 'product-card__media');
+  media.href = `product.html?id=${item.id}`;
+  media.setAttribute('aria-label', `Подробнее: ${item.title}`);
   const image = createProductElement('img', 'product-card__img');
   const fallback = createProductElement('span', 'product-card__fallback', 'Фотография временно недоступна');
   fallback.hidden = true;
@@ -35,11 +37,9 @@ function createProductCard(item) {
   } else category.textContent = item.categoryTitle;
 
   const title = createProductElement('h3', 'product-card__title');
-  if (item.url) {
-    const link = createProductElement('a', '', item.title);
-    link.href = item.url;
-    title.append(link);
-  } else title.textContent = item.title;
+  const link = createProductElement('a', '', item.title);
+  link.href = `product.html?id=${item.id}`;
+  title.append(link);
   card.append(media, category, title,
     createProductElement('p', 'product-card__description', item.description));
 
@@ -55,7 +55,14 @@ function createProductCard(item) {
   button.setAttribute('aria-haspopup', 'dialog');
   button.setAttribute('aria-controls', 'order-dialog');
   button.setAttribute('aria-label', `Заказать: ${item.title}`);
-  card.append(createProductElement('p', 'product-card__price', format(item.price)), button);
+  const addButton = createProductElement('button', 'button button--primary', 'В корзину');
+  addButton.type = 'button';
+  addButton.dataset.addToCart = item.id;
+  addButton.setAttribute('aria-label', `В корзину: ${item.title}`);
+  button.classList.replace('button--primary', 'button--secondary');
+  const actions = createProductElement('div', 'product-actions');
+  actions.append(addButton, button);
+  card.append(createProductElement('p', 'product-card__price', format(item.price)), actions);
   return card;
 }
 

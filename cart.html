@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Корзина — ShopProject</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <script src="js/data.js" defer></script>
+    <script src="js/products.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/shop.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Перейти к содержимому</a>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="site-header__logo" href="index.html">ShopProject</a>
+
+        <nav class="site-nav" aria-label="Основная навигация">
+          <ul class="site-nav__list">
+            <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
+            <li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
+            <li class="site-nav__item"><a class="site-nav__link" href="category.html">Периферия</a></li>
+            <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+            <li class="site-nav__item"><a class="site-nav__link" href="index.html#advantages">Преимущества</a></li>
+            <li class="site-nav__item"><a class="site-nav__link" href="index.html#popular">Популярные товары</a></li>
+            <li class="site-nav__item"><a class="site-nav__link" href="contacts.html#feedback">Обратная связь</a></li>
+            <li class="site-nav__item"><a class="site-nav__link" href="catalog.html#faq">Вопросы и ответы</a></li>
+            <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="cart.html" aria-current="page">Корзина (<span data-cart-count>0</span>)</a></li>
+            <li class="site-nav__item"><a class="site-nav__link" href="account.html">Личный кабинет</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <noscript><p class="section">Для корзины, страницы товара и личного кабинета включите JavaScript.</p></noscript>
+    <main id="main-content" tabindex="-1">
+      <section class="section">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="index.html">Главная</a> / Корзина</nav>
+        <h1>Корзина</h1>
+        <div id="cart-content"></div>
+        <section class="shop-panel" id="checkout-panel" hidden aria-labelledby="checkout-title">
+          <h2 id="checkout-title">Оформление заказа</h2>
+          <p>Учебный заказ: оплата и доставка не выполняются.</p>
+          <p id="checkout-login">Для оформления <a href="account.html">войдите в личный кабинет</a>. Корзина сохранится.</p>
+          <form id="checkout-form" class="order-form order-page-form" hidden>
+            <div class="order-form__field"><label for="checkout-name">Имя *</label><input class="order-form__input" id="checkout-name" name="name" required maxlength="80" autocomplete="name"></div>
+            <div class="order-form__field"><label for="checkout-email">E-mail *</label><input class="order-form__input" id="checkout-email" name="email" type="email" required maxlength="120" autocomplete="email"></div>
+            <div class="order-form__field order-form__field--wide"><label for="checkout-address">Адрес доставки *</label><input class="order-form__input" id="checkout-address" name="address" required maxlength="250" autocomplete="street-address"></div>
+            <p class="order-form__field--wide">* Обязательные поля</p>
+            <button class="button button--primary" type="submit">Оформить учебный заказ</button>
+          </form>
+        </section>
+        <div id="checkout-result" class="shop-panel" role="status" hidden></div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <p class="site-footer__text">&copy; 2026 Учебный проект. Все права защищены.</p>
+      <p class="site-footer__text">Дисциплина: Фронтенд и бэкенд разработка</p>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Личный кабинет — ShopProject</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <script src="js/data.js" defer></script>
+    <script src="js/products.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/shop.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Перейти к содержимому</a>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="site-header__logo" href="index.html">ShopProject</a>
+
+        <nav class="site-nav" aria-label="Основная навигация">
+          <ul class="site-nav__list">
+            <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
+            <li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
+            <li class="site-nav__item"><a class="site-nav__link" href="category.html">Периферия</a></li>
+            <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+            <li class="site-nav__item"><a class="site-nav__link" href="index.html#advantages">Преимущества</a></li>
+            <li class="site-nav__item"><a class="site-nav__link" href="index.html#popular">Популярные товары</a></li>
+            <li class="site-nav__item"><a class="site-nav__link" href="contacts.html#feedback">Обратная связь</a></li>
+            <li class="site-nav__item"><a class="site-nav__link" href="catalog.html#faq">Вопросы и ответы</a></li>
+            <li class="site-nav__item"><a class="site-nav__link" href="cart.html">Корзина (<span data-cart-count>0</span>)</a></li>
+            <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="account.html" aria-current="page">Личный кабинет</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <noscript><p class="section">Для корзины, страницы товара и личного кабинета включите JavaScript.</p></noscript>
+    <main id="main-content" tabindex="-1">
+      <section class="section">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="index.html">Главная</a> / Личный кабинет</nav>
+        <h1>Личный кабинет</h1>
+        <p class="demo-note">Демонстрационный кабинет без регистрации и пароля. Профиль и заказы хранятся только в этом браузере. Используйте вымышленные данные.</p>
+        <section id="login-panel" class="shop-panel" aria-labelledby="login-title">
+          <h2 id="login-title">Войти в демо-кабинет</h2>
+          <form id="login-form" class="order-form order-page-form">
+            <div class="order-form__field"><label for="login-name">Имя *</label><input class="order-form__input" id="login-name" name="name" required maxlength="80" autocomplete="name"></div>
+            <div class="order-form__field"><label for="login-email">E-mail *</label><input class="order-form__input" id="login-email" name="email" type="email" required maxlength="120" autocomplete="email"></div>
+            <button class="button button--primary" type="submit">Войти</button>
+          </form>
+        </section>
+        <div id="account-content" hidden>
+          <section class="shop-panel" aria-labelledby="profile-title">
+            <div class="shop-toolbar"><h2 id="profile-title">Мой профиль</h2><button class="button button--secondary" id="logout" type="button">Выйти</button></div>
+            <form id="profile-form" class="order-form order-page-form">
+              <div class="order-form__field"><label for="profile-name">Имя *</label><input class="order-form__input" id="profile-name" name="name" required maxlength="80" autocomplete="name"></div>
+              <div class="order-form__field"><label for="profile-email">E-mail *</label><input class="order-form__input" id="profile-email" name="email" type="email" required maxlength="120" autocomplete="email"></div>
+              <div class="order-form__field order-form__field--wide"><label for="profile-address">Адрес доставки</label><input class="order-form__input" id="profile-address" name="address" maxlength="250" autocomplete="street-address"></div>
+              <button class="button button--primary" type="submit">Сохранить профиль</button>
+            </form>
+            <p id="profile-status" role="status"></p>
+          </section>
+          <section class="shop-panel" aria-labelledby="orders-title"><h2 id="orders-title">Мои заказы</h2><div id="orders-list"></div></section>
+          <a class="button button--secondary" href="cart.html">Перейти в корзину</a>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <p class="site-footer__text">&copy; 2026 Учебный проект. Все права защищены.</p>
+      <p class="site-footer__text">Дисциплина: Фронтенд и бэкенд разработка</p>
+    </footer>
+  </body>
+</html>
