@@ -73,11 +73,15 @@ function applyFilters(focusError = false) {
 filtersForm.addEventListener('submit', (event) => {
   event.preventDefault();
   applyFilters(true);
+  if (!validatePrices()) window.shopNotify('Фильтры применены.');
+  else window.shopNotify('Проверьте диапазон цен.', 'error');
 });
 
 // Поиск и фильтры обновляют выдачу сразу при изменении значений.
 filtersForm.addEventListener('input', () => applyFilters());
-filtersForm.addEventListener('change', () => applyFilters());
+filtersForm.addEventListener('change', (event) => {
+  if (event.target !== searchInput) applyFilters();
+});
 
 filtersForm.addEventListener('reset', (event) => {
   const resetFromEmptyState = emptyCatalog.contains(document.activeElement);
@@ -86,9 +90,10 @@ filtersForm.addEventListener('reset', (event) => {
     if (event.defaultPrevented) return;
     productSort.value = 'default';
     applyFilters();
+    window.shopNotify('Фильтры сброшены.');
     if (resetFromEmptyState) searchInput.focus();
   }, 0);
 });
 
-productSort.addEventListener('change', sortProducts);
+productSort.addEventListener('change', () => { sortProducts(); window.shopNotify('Сортировка изменена.'); });
 applyFilters();

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Избранное — ПиксельПорт</title>
+    <link rel="icon" href="images/pixelport-logo.png" type="image/png" />
+    <script src="js/theme.js"></script>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <script src="js/data.js" defer></script>
+    <script src="js/products.js" defer></script>
+    <script src="js/notifications.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/shop.js" defer></script>
+    <script src="js/react-features.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Перейти к содержимому</a>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="site-header__logo" href="index.html">
+          <img src="images/pixelport-logo.png" alt="" width="40" height="40" />
+          ПиксельПорт
+        </a>
+
+        <nav class="site-nav" aria-label="Разделы магазина">
+          <ul class="site-nav__list">
+            <li><a class="site-nav__link" href="catalog.html">Каталог</a></li>
+            <li><a class="site-nav__link" href="category.html">Периферия</a></li>
+          </ul>
+        </nav>
+
+        <div class="site-header__actions">
+          <nav aria-label="Покупки и профиль">
+            <ul class="site-shortcuts">
+              <li><a class="site-shortcut" href="favorites.html" aria-current="page">
+                <span class="site-shortcut__symbol">
+                  <span class="ui-icon ui-icon--heart" aria-hidden="true"></span>
+                </span>
+                Избранное
+              </a></li>
+              <li><a class="site-shortcut" href="catalog.html#comparison">
+                <span class="site-shortcut__symbol">
+                  <span class="ui-icon ui-icon--compare" aria-hidden="true"></span>
+                </span>
+                Сравнить
+              </a></li>
+              <li><a class="site-shortcut" href="cart.html">
+                <span class="site-shortcut__symbol">
+                  <span class="ui-icon ui-icon--cart" aria-hidden="true"></span>
+                  <span class="site-shortcut__count" data-cart-count hidden>0</span>
+                </span>
+                Корзина
+              </a></li>
+              <li><a class="site-shortcut" href="account.html">
+                <span class="site-shortcut__symbol">
+                  <span class="ui-icon ui-icon--profile" aria-hidden="true"></span>
+                </span>
+                Профиль
+              </a></li>
+            </ul>
+          </nav>
+          <div class="site-header__theme"></div>
+        </div>
+      </div>
+    </header>
+
+    <noscript><p class="section">Для просмотра избранного включите JavaScript.</p></noscript>
+    <main id="main-content" tabindex="-1">
+      <section class="section" aria-labelledby="favorites-title">
+        <h1 id="favorites-title">Избранное</h1>
+        <div id="favorites-page"></div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <nav class="site-footer__links" aria-label="Помощь">
+        <a href="contacts.html">Контакты</a>
+        <a href="catalog.html#faq">Вопросы и ответы</a>
+        <a href="contacts.html#feedback">Обратная связь</a>
+      </nav>
+      <address class="site-footer__contacts">
+        <span>Москва, ул. Пиксельная, д. 12</span>
+        <span>+7 (123) 547-28-63</span>
+        <span>Пн–Пт, 10:00–19:00 (МСК)</span>
+        <a href="mailto:pixelport.shop@mail.ru">pixelport.shop@mail.ru</a>
+      </address>
+      <p class="site-footer__text">&copy; 2026 ПиксельПорт. Все права защищены.</p>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "name": "kr4-js-shop",
+  "version": "1.0.0",
+  "description": "Тема: «JavaScript: интерактивность, DOM, события, формы и валидация».",
+  "main": "index.js",
+  "scripts": {
+    "build": "esbuild src/features.jsx --bundle --minify --outfile=js/react-features.js --define:process.env.NODE_ENV=\\\"production\\\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shhhhammm/kr4-js-shop.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/shhhhammm/kr4-js-shop/issues"
+  },
+  "homepage": "https://github.com/shhhhammm/kr4-js-shop#readme",
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}

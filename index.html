@@ -5,85 +5,90 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Главная страница учебного интернет-магазина: преимущества проекта и популярные товары."
+      content="Интернет-магазин ПиксельПорт: каталог и популярные товары."
     />
-    <title>Учебный интернет магазин</title>
+    <title>Интернет-магазин ПиксельПорт</title>
+    <link rel="icon" href="images/pixelport-logo.png" type="image/png" />
+    <script src="js/theme.js"></script>
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/responsive.css" />
     <script src="js/data.js" defer></script>
     <script src="js/products.js" defer></script>
+    <script src="js/notifications.js" defer></script>
     <script src="js/main.js" defer></script>
     <script src="js/shop.js" defer></script>
+    <script src="js/react-features.js" defer></script>
   </head>
 
   <body>
     <a class="skip-link" href="#main-content">Перейти к содержимому</a>
     <header class="site-header">
       <div class="site-header__inner">
-        <a class="site-header__logo" href="index.html">ShopProject</a>
+        <a class="site-header__logo" href="index.html" aria-current="page">
+          <img src="images/pixelport-logo.png" alt="" width="40" height="40" />
+          ПиксельПорт
+        </a>
 
-        <nav class="site-nav" aria-label="Основная навигация">
+        <nav class="site-nav" aria-label="Разделы магазина">
           <ul class="site-nav__list">
-            <li class="site-nav__item">
-              <a class="site-nav__link site-nav__link--active" href="index.html" aria-current="page"
-                >Главная</a
-              >
-            </li>
-            <li class="site-nav__item">
-              <a class="site-nav__link" href="catalog.html">Каталог</a>
-            </li>
-            <li class="site-nav__item"><a class="site-nav__link" href="category.html">Периферия</a></li>
-            <li class="site-nav__item">
-              <a class="site-nav__link" href="contacts.html">Контакты</a>
-            </li>
-            <li class="site-nav__item">
-              <a class="site-nav__link" href="index.html#advantages"
-                >Преимущества</a
-              >
-            </li>
-            <li class="site-nav__item">
-              <a class="site-nav__link" href="index.html#popular"
-                >Популярные товары</a
-              >
-            </li>
-            <li class="site-nav__item">
-              <a class="site-nav__link" href="contacts.html#feedback"
-                >Обратная связь</a
-              >
-            </li>
-            <li class="site-nav__item"><a class="site-nav__link" href="catalog.html#faq">Вопросы и ответы</a></li>
-            <li class="site-nav__item"><a class="site-nav__link" href="cart.html">Корзина (<span data-cart-count>0</span>)</a></li>
-            <li class="site-nav__item"><a class="site-nav__link" href="account.html">Личный кабинет</a></li>
+            <li><a class="site-nav__link" href="catalog.html">Каталог</a></li>
+            <li><a class="site-nav__link" href="category.html">Периферия</a></li>
           </ul>
         </nav>
+
+        <div class="site-header__actions">
+          <nav aria-label="Покупки и профиль">
+            <ul class="site-shortcuts">
+              <li><a class="site-shortcut" href="favorites.html">
+                <span class="site-shortcut__symbol">
+                  <span class="ui-icon ui-icon--heart" aria-hidden="true"></span>
+                </span>
+                Избранное
+              </a></li>
+              <li><a class="site-shortcut" href="catalog.html#comparison">
+                <span class="site-shortcut__symbol">
+                  <span class="ui-icon ui-icon--compare" aria-hidden="true"></span>
+                </span>
+                Сравнить
+              </a></li>
+              <li><a class="site-shortcut" href="cart.html">
+                <span class="site-shortcut__symbol">
+                  <span class="ui-icon ui-icon--cart" aria-hidden="true"></span>
+                  <span class="site-shortcut__count" data-cart-count hidden>0</span>
+                </span>
+                Корзина
+              </a></li>
+              <li><a class="site-shortcut" href="account.html">
+                <span class="site-shortcut__symbol">
+                  <span class="ui-icon ui-icon--profile" aria-hidden="true"></span>
+                </span>
+                Профиль
+              </a></li>
+            </ul>
+          </nav>
+          <div class="site-header__theme"></div>
+        </div>
       </div>
     </header>
 
     <noscript><p class="section">Для корзины, страницы товара и личного кабинета включите JavaScript.</p></noscript>
     <main id="main-content" tabindex="-1">
       <section class="hero">
-        <h1 class="hero__title">Учебный интернет магазин</h1>
+        <h1 class="hero__title">Интернет-магазин ПиксельПорт</h1>
         <p class="hero__description">
-          Это учебный интернет-магазин. Выберите товар в каталоге и отправьте
-          заявку через кнопку «Заказать».
+          Периферия, аудио и аксессуары для рабочего места.
         </p>
-        <a class="button button--primary hero__link" href="#popular">Перейти к товарам</a>
-        <a class="button button--secondary hero__link" href="category.html">Выбрать периферию</a>
-      </section>
-
-      <section class="section js-check" aria-labelledby="js-check-title">
-        <h2 class="section__title" id="js-check-title">Проверка JavaScript</h2>
-        <p class="js-message" aria-live="polite">JavaScript пока не выполнился.</p>
-        <pre class="product-output"></pre>
+        <a class="button button--primary hero__link" href="catalog.html">Открыть каталог</a>
+        <a class="button button--secondary hero__link" href="#popular">Популярные товары</a>
       </section>
 
       <section class="section" id="advantages">
-        <h2 class="section__title">Преимущества проекта</h2>
+        <h2 class="section__title">Возможности магазина</h2>
         <ul class="advantages-list">
-          <li>понятная HTML-структура;</li>
-          <li>семантические блоки страницы;</li>
-          <li>подключение внешнего CSS-файла;</li>
-          <li>подготовка к разработке многостраничного сайта.</li>
+          <li>поиск и фильтрация товаров;</li>
+          <li>корзина и сохранённые адреса;</li>
+          <li>отзывы о товарах;</li>
+          <li>удобное отображение каталога.</li>
         </ul>
       </section>
 
@@ -94,14 +99,7 @@
         <noscript><p>Для просмотра товаров включите JavaScript.</p></noscript>
       </section>
 
-      <aside class="aside-info">
-        <h2 class="aside-info__title">Информация для студентов</h2>
-        <p class="aside-info__text">
-          В проекте используются Flexbox, CSS Grid, БЭМ-структура компонентов и
-          разные виды позиционирования элементов.
-        </p>
-      </aside>
-      <p class="section image-note">Фотографии иллюстрируют тип товара. Описания и цены приведены для учебного примера.</p>
+      <p class="section image-note">Изображения товаров приведены для иллюстрации.</p>
     </main>
 
     <dialog class="order-dialog" id="order-dialog" aria-labelledby="order-dialog-title" aria-describedby="order-dialog-description">
@@ -109,11 +107,13 @@
         <h2 class="order-dialog__title" id="order-dialog-title" tabindex="-1" autofocus>Оформление заявки</h2>
         <button class="order-dialog__close" type="button" data-close-dialog aria-label="Закрыть окно заявки">×</button>
       </div>
-      <p class="order-dialog__description" id="order-dialog-description">Заполните форму, чтобы подготовить учебную заявку. Данные не отправляются на сервер.</p>
+      <p class="order-dialog__description" id="order-dialog-description">Проверьте данные и заполните форму.</p>
       <div class="order-dialog__product">
         <p id="order-product-name"></p>
         <p class="order-dialog__price" id="order-product-price"></p>
       </div>
+      <p id="order-profile-note" hidden> <a href="account.html">Перейти в личный кабинет</a></p>
+      <p>Имя, почта и телефон берутся из <a href="account.html">личного кабинета</a>.</p>
       <form class="order-form" id="order-form" action="#" method="post" novalidate>
         <p class="order-form__hint">Поля со звёздочкой (*) обязательны.</p>
         <p class="order-form__summary" id="order-errors" role="alert" aria-atomic="true"></p>
@@ -172,8 +172,8 @@
         </div>
       </form>
       <div class="order-dialog__success" id="order-success" hidden>
-        <h3 id="success-message" tabindex="-1">Учебная заявка заполнена</h3>
-        <p>Все поля заполнены верно. Данные не отправлены на сервер; заказ и оплата не выполняются.</p>
+        <h3 id="success-message" tabindex="-1">Заявка заполнена</h3>
+        <p>Данные заявки заполнены.</p>
         <button class="button button--primary" type="button" data-close-dialog>Вернуться к товарам</button>
       </div>
     </dialog>
@@ -183,8 +183,18 @@
     >
 
     <footer class="site-footer" id="contacts">
-      <p class="site-footer__text">&copy; 2026 Учебный проект. Все права защищены.</p>
-      <p class="site-footer__text">Дисциплина: Фронтенд и бэкенд разработка</p>
+      <nav class="site-footer__links" aria-label="Помощь">
+        <a href="contacts.html">Контакты</a>
+        <a href="catalog.html#faq">Вопросы и ответы</a>
+        <a href="contacts.html#feedback">Обратная связь</a>
+      </nav>
+      <address class="site-footer__contacts">
+        <span>Москва, ул. Пиксельная, д. 12</span>
+        <span>+7 (123) 547-28-63</span>
+        <span>Пн–Пт, 10:00–19:00 (МСК)</span>
+        <a href="mailto:pixelport.shop@mail.ru">pixelport.shop@mail.ru</a>
+      </address>
+      <p class="site-footer__text">&copy; 2026 ПиксельПорт. Все права защищены.</p>
     </footer>
   </body>
 </html>

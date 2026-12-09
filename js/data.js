@@ -1,19 +1,10 @@
-// Учебный товар для первых расчётов в КР №4.
-const product = {
-  id: 1,
-  title: 'Беспроводная мышь',
-  category: 'peripherals',
-  price: 1290,
-  discountPercent: 10,
-  rating: 4.7,
-  isAvailable: true,
-};
-
 // Общий массив товаров для каталога, категории и главной страницы.
+const catalogBrand = 'PixelPort';
 const products = [
   {
     "id": 1,
     "title": "Беспроводная мышь",
+    "model": "Click M100",
     "category": "peripherals",
     "categoryTitle": "Периферия",
     "price": 1000,
@@ -33,6 +24,7 @@ const products = [
   {
     "id": 2,
     "title": "Компактная клавиатура",
+    "model": "Type K200",
     "category": "peripherals",
     "categoryTitle": "Периферия",
     "price": 1500,
@@ -49,6 +41,7 @@ const products = [
   {
     "id": 3,
     "title": "Наушники с микрофоном",
+    "model": "Voice H310",
     "category": "audio",
     "categoryTitle": "Аудио",
     "price": 2000,
@@ -66,6 +59,7 @@ const products = [
   {
     "id": 4,
     "title": "Коврик для мыши",
+    "model": "Glide P25",
     "category": "peripherals",
     "categoryTitle": "Периферия",
     "price": 450,
@@ -80,6 +74,7 @@ const products = [
   {
     "id": 5,
     "title": "Веб-камера Full HD",
+    "model": "Focus C1080",
     "category": "peripherals",
     "categoryTitle": "Периферия",
     "price": 3200,
@@ -96,6 +91,7 @@ const products = [
   {
     "id": 6,
     "title": "USB-разветвитель",
+    "model": "Link H4",
     "category": "peripherals",
     "categoryTitle": "Периферия",
     "price": 1800,
@@ -110,6 +106,7 @@ const products = [
   {
     "id": 7,
     "title": "Портативная колонка",
+    "model": "Wave S200",
     "category": "audio",
     "categoryTitle": "Аудио",
     "price": 2400,
@@ -126,6 +123,7 @@ const products = [
   {
     "id": 8,
     "title": "Настольный микрофон",
+    "model": "Cast M300",
     "category": "audio",
     "categoryTitle": "Аудио",
     "price": 3900,
@@ -140,6 +138,7 @@ const products = [
   {
     "id": 9,
     "title": "Подставка для ноутбука",
+    "model": "Lift L100",
     "category": "workspace",
     "categoryTitle": "Рабочее место",
     "price": 2100,
@@ -156,6 +155,7 @@ const products = [
   {
     "id": 10,
     "title": "Настольная лампа",
+    "model": "Beam L300",
     "category": "workspace",
     "categoryTitle": "Рабочее место",
     "price": 1700,
@@ -173,6 +173,7 @@ const products = [
   {
     "id": 11,
     "title": "Органайзер для стола",
+    "model": "Desk O120",
     "category": "workspace",
     "categoryTitle": "Рабочее место",
     "price": 650,
@@ -187,6 +188,7 @@ const products = [
   {
     "id": 12,
     "title": "Подставка под запястья",
+    "model": "Rest W100",
     "category": "workspace",
     "categoryTitle": "Рабочее место",
     "price": 800,
@@ -198,7 +200,11 @@ const products = [
       "alt": "Подставка под запястья перед клавиатурой"
     }
   }
-];
+].map(item => ({
+  ...item,
+  brand: catalogBrand,
+  title: `${item.title} ${catalogBrand} ${item.model}`,
+}));
 
 // Подробные характеристики соответствуют описаниям в каталоге.
 const productSpecifications = {
@@ -214,4 +220,15 @@ const productSpecifications = {
   10: [['Режимы освещения', '3'], ['Конструкция', 'Гибкая ножка'], ['Установка', 'На стол']],
   11: [['Назначение', 'Хранение канцелярии'], ['Отделения', 'Для ручек, заметок и мелочей'], ['Установка', 'На стол']],
   12: [['Назначение', 'Опора для запястий'], ['Поверхность', 'Мягкая'], ['Основание', 'Нескользящее']],
+};
+
+// Учебный товар для первых расчётов в КР №4.
+const product = {
+  id: 1,
+  title: products[0].title,
+  category: 'peripherals',
+  price: 1290,
+  discountPercent: 10,
+  rating: 4.7,
+  isAvailable: true,
 };
