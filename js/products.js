@@ -6,6 +6,22 @@ function createProductElement(tag, className, text) {
   return element;
 }
 
+function updateCartButton(button, item) {
+  const inCart = window.ShopCart?.has(item.id) ?? false;
+  const label = inCart ? 'В корзине' : 'В корзину';
+  button.textContent = label;
+  button.toggleAttribute('data-in-cart', inCart);
+  button.setAttribute('aria-label', inCart ? `${label}: ${item.title}. Открыть корзину` : `${label}: ${item.title}`);
+}
+
+function createCartButton(item) {
+  const button = createProductElement('button', 'button button--primary');
+  button.type = 'button';
+  button.dataset.addToCart = item.id;
+  updateCartButton(button, item);
+  return button;
+}
+
 function createProductCard(item) {
   const card = createProductElement('article', 'product-card');
   card.id = `product-${item.id}`;
@@ -55,10 +71,7 @@ function createProductCard(item) {
   button.setAttribute('aria-haspopup', 'dialog');
   button.setAttribute('aria-controls', 'order-dialog');
   button.setAttribute('aria-label', `Заказать: ${item.title}`);
-  const addButton = createProductElement('button', 'button button--primary', 'В корзину');
-  addButton.type = 'button';
-  addButton.dataset.addToCart = item.id;
-  addButton.setAttribute('aria-label', `В корзину: ${item.title}`);
+  const addButton = createCartButton(item);
   button.classList.replace('button--primary', 'button--secondary');
   const actions = createProductElement('div', 'product-actions');
   actions.append(addButton, button);

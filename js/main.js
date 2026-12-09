@@ -62,6 +62,7 @@ if (orderDialog) {
   const errorSummary = document.getElementById('order-errors');
   const fields = Array.from(orderForm.querySelectorAll('input:not([type="hidden"]), select'));
   let openingButton = null;
+  let openingAnimation = null;
   let submitted = false;
 
   function clearErrors() {
@@ -119,7 +120,18 @@ if (orderDialog) {
     openingButton = button;
     orderForm.reset();
     clearErrors();
-    orderForm.hidden = false;
+    const profile = window.ShopProfile?.get();
+    const missing = !profile ? 'Войдите в личный кабинет, чтобы оформить заявку.' :
+      !profile.phone ? 'Добавьте номер телефона в личном кабинете, чтобы оформить заявку.' : '';
+    const profileNote = document.getElementById('order-profile-note');
+    profileNote.hidden = !missing;
+    profileNote.firstChild.textContent = missing + ' ';
+    orderForm.hidden = Boolean(missing);
+    if (profile) ['name', 'email', 'phone'].forEach((key) => {
+      const field = orderForm.elements.namedItem(key);
+      field.value = profile[key] || '';
+      field.readOnly = true;
+    });
     successPanel.hidden = true;
     document.getElementById('selected-product').value = button.dataset.product;
     document.getElementById('order-product-name').textContent = button.dataset.product;
@@ -129,6 +141,12 @@ if (orderDialog) {
     document.body.classList.add('dialog-open');
     // showModal делает фон недоступным для фокуса и поддерживает Escape.
     orderDialog.showModal();
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      openingAnimation = orderDialog.animate([
+        { opacity: 0, transform: 'translateY(18px) scale(0.98)' },
+        { opacity: 1, transform: 'translateY(0) scale(1)' },
+      ], { duration: 260, easing: 'ease-out' });
+    }
     orderDialog.scrollTop = 0;
     document.getElementById('order-dialog-title').focus({ preventScroll: true });
   });
@@ -170,6 +188,8 @@ if (orderDialog) {
   orderDialog.addEventListener('pointercancel', () => { pointerStartedOnBackdrop = false; });
 
   orderDialog.addEventListener('close', () => {
+    openingAnimation?.cancel();
+    openingAnimation = null;
     document.body.classList.remove('dialog-open');
     openingButton?.focus({ preventScroll: true });
   });
@@ -187,6 +207,12 @@ if (orderDialog) {
 
   orderForm.addEventListener('submit', (event) => {
     event.preventDefault();
+    const profile = window.ShopProfile?.get();
+    if (!profile || !profile.phone) {
+      errorSummary.textContent = 'Для оформления войдите в кабинет и заполните телефон.';
+      return;
+    }
+    ['name', 'email', 'phone'].forEach((key) => { orderForm.elements.namedItem(key).value = profile[key] || ''; });
     submitted = true;
     ['name', 'email', 'phone'].forEach((name) => {
       orderForm.elements.namedItem(name).value = orderForm.elements.namedItem(name).value.trim();
@@ -200,12 +226,30 @@ if (orderDialog) {
     orderForm.hidden = true;
     successPanel.hidden = false;
     document.getElementById('success-message').focus();
+    window.shopNotify('Заявка заполнена.');
   });
 }
 
 const standaloneOrder = document.getElementById('standalone-order');
+const standaloneProduct = document.getElementById('standalone-product');
+if (standaloneProduct) standaloneProduct.textContent = products[0].title;
+function updateStandaloneProfile() {
+  if (!standaloneOrder) return;
+  const profile = window.ShopProfile?.get();
+  standaloneOrder.hidden = !profile;
+  document.getElementById('standalone-profile-note').hidden = Boolean(profile);
+  if (profile) ['name', 'email'].forEach((key) => {
+    const field = standaloneOrder.elements.namedItem(key);
+    field.value = profile[key];
+    field.readOnly = true;
+  });
+}
+window.addEventListener('DOMContentLoaded', updateStandaloneProfile);
+window.addEventListener('shop-profile-change', updateStandaloneProfile);
 standaloneOrder?.addEventListener('submit', (event) => {
   event.preventDefault();
+  if (!window.ShopProfile?.get()) { updateStandaloneProfile(); return; }
   standaloneOrder.hidden = true;
   document.getElementById('standalone-success').hidden = false;
+  window.shopNotify('Заявка заполнена.');
 });
